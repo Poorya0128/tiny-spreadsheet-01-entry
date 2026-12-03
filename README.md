@@ -4,14 +4,15 @@ A tiny spreadsheet formula evaluator for the make.fun `tiny-spreadsheet-01` boun
 Runs as `node main.ts` on Node 22: for each `/input/<id>/workbook.txt` it writes
 `/output/<id>/values.txt`, one line per formula cell.
 
-- **`main.ts`** — the entry, **1,358 bytes, pure ASCII (valid UTF-8)**. A short loader
-  decompresses a Brotli payload (stored as base-124 digits) and runs the evaluator.
-- The readable source, the packer, and the full build report are on the **`dev`** branch.
+- **`main.ts`** — the entry, **1,948 bytes**, plain source (no packing). Each formula is
+  rewritten by a chain of regex replaces into a JavaScript expression and evaluated; cells
+  start as `#CIRC!` and are recomputed to a fixed point; `IF` is lazy through argument thunks.
+- The build report is on the **`dev`** branch.
 
 ## Validation
 
-- 80,000+ generated instances evaluated byte-for-byte against the kit's reference
-  `sheet.mjs`, all exact; 0 invalid; outputs identical across two runs (deterministic).
+- 40,000 generated instances (this exact file) scored against the kit's reference
+  `sheet.mjs` keys, all exact; 0 invalid; outputs identical across two runs (deterministic).
 - Practice instance `i001`: 96/96 cells exact.
 - Worst-case 10-instance set: ~0.57 s (grader budget is 60 s).
 
